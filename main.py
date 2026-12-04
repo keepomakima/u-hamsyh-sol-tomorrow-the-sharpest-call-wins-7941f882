@@ -8,14 +8,19 @@ ENTRY_FILENAME = "entry.txt"
 OUTPUT_DIR = "/output"
 
 
-def main():
+def write_entry(text):
+    """Write the entry text to the output file (UTF-8, no newline translation)."""
     out_dir = os.environ.get("OUTPUT_DIR", OUTPUT_DIR)
     os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, ENTRY_FILENAME), "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+
+
+def main():
     text = ENTRY
     assert 1 <= len(text) <= 300, "entry must be 1-300 characters"
     assert text.strip(), "entry must not be only whitespace"
-    with open(os.path.join(out_dir, ENTRY_FILENAME), "w", encoding="utf-8", newline="") as f:
-        f.write(text)
+    write_entry(text)
     return 0
 
 
